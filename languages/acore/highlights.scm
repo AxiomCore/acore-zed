@@ -211,6 +211,46 @@
 ] @keyword
 "=>" @operator
 
+; Infrastructure profile forms (acore-infrastructure/v1, IF0 part 10 section 8).
+; Contextual words: as argument labels and names they are plain identifiers.
+[
+  "provider"
+  "environment"
+  "parameter"
+  "bucket"
+  "queue"
+  "topic"
+  "subscription"
+  "collection"
+  "cache"
+  "sqlDatabase"
+  "secret"
+  "encryptionKey"
+  "scheduler"
+  "identity"
+  "workload"
+  "site"
+  "network"
+  "ingress"
+  "hostname"
+  "certificate"
+  "registry"
+  "native"
+  "alert"
+  "notification"
+  "output"
+  "kind"
+  "infrastructure"
+  "terraform"
+] @keyword
+(kindDeclaration name: (identifier) @type)
+(kindInstance kind: (qualifiedIdentifier) @type)
+(kindInstance name: (qualifiedIdentifier) @type)
+(externalDeclaration name: (identifier) @type)
+(interpolatedStringExpr) @string
+((domainCall (qualifiedIdentifier) @keyword) (#match? @keyword "^(project|terraform|notify|bind)$"))
+((unqualifiedAccessExpr (identifier) @keyword (argumentList)) (#match? @keyword "^(notify|bind)$"))
+
 ; Current database and application forms (syntax context, not reserved words).
 [  "aggregate"
   "array"

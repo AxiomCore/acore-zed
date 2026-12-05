@@ -181,11 +181,13 @@ mod tests {
     fn initialization_preserves_project_options_and_cannot_grant_execution() {
         let options = initialization_options(Some(json!({
             "workspaceTrusted": false, "database": {"entry": "schema.acore"},
+            "infrastructure": {"entry": "infra/main.acore"},
             "projects": {"file:///workspace/nested": {"entry": "main.acore"}}
         })))
         .unwrap();
         assert_eq!(options["workspaceTrusted"], false);
         assert_eq!(options["database"]["entry"], "schema.acore");
+        assert_eq!(options["infrastructure"]["entry"], "infra/main.acore");
         assert_eq!(
             options["projects"]["file:///workspace/nested"]["entry"],
             "main.acore"
@@ -231,9 +233,10 @@ mod tests {
     }
 
     #[test]
-    fn empty_live_settings_retain_database_and_frontend_entry_selections() {
+    fn empty_live_settings_retain_database_infrastructure_and_frontend_entry_selections() {
         let startup = json!({
             "database": {"entry": "schema.acore"},
+            "infrastructure": {"entry": "infra/main.acore"},
             "frontend": {"entry": "main.acore", "targets": ["web"]}
         });
         for live in [None, Some(json!({}))] {
