@@ -248,8 +248,8 @@
 (kindInstance name: (qualifiedIdentifier) @type)
 (externalDeclaration name: (identifier) @type)
 (interpolatedStringExpr) @string
-((domainCall (qualifiedIdentifier) @keyword) (#match? @keyword "^(project|terraform|notify|bind)$"))
-((unqualifiedAccessExpr (identifier) @keyword (argumentList)) (#match? @keyword "^(notify|bind)$"))
+((domainCall (qualifiedIdentifier) @keyword) (#match? @keyword "^(project|terraform|notify|bind|deliver)$"))
+((unqualifiedAccessExpr (identifier) @keyword (argumentList)) (#match? @keyword "^(notify|bind|deliver)$"))
 
 ; Current database and application forms (syntax context, not reserved words).
 [  "aggregate"
