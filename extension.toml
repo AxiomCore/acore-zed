@@ -16,7 +16,7 @@ args = ["--version-json"]
 
 [grammars.acore]
 repository = "https://github.com/AxiomCore/tree-sitter-acore"
-rev = "39bfab9ded526cf141bfdc18416c92cd2bcfca1f"
+rev = "d7189c5556c8986d509fba4606cdb59ca7a14a2c"
 
 [language_servers.acore-lsp]
 name = "Acore Language Server"
