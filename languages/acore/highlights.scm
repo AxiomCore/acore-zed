@@ -250,6 +250,8 @@
 (interpolatedStringExpr) @string
 ((domainCall (qualifiedIdentifier) @keyword) (#match? @keyword "^(project|terraform|notify|bind|deliver)$"))
 ((unqualifiedAccessExpr (identifier) @keyword (argumentList)) (#match? @keyword "^(notify|bind|deliver)$"))
+;; `importing Alias(environment:)` in an environment block (two Pkl elements to the grammar).
+((identifier) @keyword (#eq? @keyword "importing"))
 
 ; Current database and application forms (syntax context, not reserved words).
 [  "aggregate"
